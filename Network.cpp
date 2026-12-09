@@ -64,7 +64,13 @@ Network::Network() : people_(nullptr), graph_(MAX_PEOPLE)
 
 // TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
-Network::~Network() {
+Network::~Network()
+{
+    for (int i = 0; i < MAX_PEOPLE; i++)
+    {
+        delete people_[i];
+    }
+    delete[] people_;
 }
 
 // TODO 8: open the network file and build the network.
@@ -83,8 +89,86 @@ Network::~Network() {
 //   - Any other line: print exactly:
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
-bool Network::load(const std::string& fileName) {
-    return false;
+bool Network::load(const std::string& fileName)
+{
+    std::ifstream in(fileName);
+    if (!in)
+    {
+        std::cout<<"Error: could not open file " << fileName << std::endl;
+        return false;
+    }
+
+    std::string line;
+
+    while (nextLine(in, line))
+    {
+        std::string type;
+        std::string restOfLine;
+
+        splitFirst(line, type, restOfLine);
+
+        if (type == "PERSON")
+        {
+            std::string name;
+            std::string bio;
+
+            splitFirst(restOfLine, name,  bio);
+
+            if (index_.count(name) > 0)
+            {
+                std::cout << "Error: " << name << " is listed twice." << std::endl;
+                return false;
+            }
+
+            int vertex = graph_.addVertex();
+
+            if (vertex == -1)
+            {
+                return false;
+            }
+
+            people_[vertex] = new Person(name, bio);
+
+            index_[name] = vertex;
+
+
+        }
+        else if (type == "FRIENDS")
+        {
+            std::string friend1;
+            std::string friend2;
+
+            splitFirst(restOfLine, friend1, friend2);
+
+            int a = indexOf(friend1);
+            if (a == -1)
+            {
+                std::cout << "Error: " << friend1 << " is not in the network." << std::endl;
+                return false;
+            }
+
+            int b = indexOf(friend2);
+
+            if (b == -1)
+            {
+                std::cout << "Error: " << friend2 << " is not in the network." << std::endl;
+                return false;
+            }
+
+            if (!graph_.addEdge(a, b))
+            {
+                std::cout << "Error: bad friendship " << friend1 << " " << friend2 << "." << std::endl;
+                return false;
+            }
+        }
+
+        else
+        {
+            std::cout << "Error: unknown line: " << line << std::endl;
+            return false;
+        }
+    }
+    return true;
 }
 
 // ===================== SEARCHING =====================

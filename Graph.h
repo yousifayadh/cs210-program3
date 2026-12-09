@@ -60,6 +60,10 @@ public:
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const
     {
+        if (a < 0 || a >= numVertices_)
+        {
+            return false;
+        }
         Node<int>* temp = adj_[a];
         while (temp != nullptr)
         {
@@ -80,7 +84,7 @@ public:
     //     count the edge once, and return true.
     bool addEdge(int a, int b)
     {
-        if (a < 0 || a >= capacity_ || b < 0 || b >= capacity_)
+        if (a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_)
         {
             return false;
         }
@@ -109,7 +113,7 @@ public:
     // TODO 5: how many neighbors does v have?
     int degree(int v) const
     {
-        if (v < 0 || v >= capacity_)
+        if (v < 0 || v >= numVertices_)
         {
             return 0;
         }
