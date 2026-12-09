@@ -78,13 +78,49 @@ public:
     //     if a == b, or if the edge already exists.
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
-    bool addEdge(int a, int b) {
-        return false;
+    bool addEdge(int a, int b)
+    {
+        if (a < 0 || a >= capacity_ || b < 0 || b >= capacity_)
+        {
+            return false;
+        }
+        if (a == b)
+        {
+            return false;
+        }
+        if (hasEdge(a, b))
+        {
+            return false;
+        }
+
+        Node<int>* newNodeA = new Node<int>(new int(a));
+        newNodeA->next = adj_[b];
+        adj_[b] = newNodeA;
+
+        Node<int>* newNodeB = new Node<int>(new int(b));
+        newNodeB->next = adj_[a];
+        adj_[a] = newNodeB;
+
+        numEdges_++;
+
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
-    int degree(int v) const {
-        return 0;
+    int degree(int v) const
+    {
+        if (v < 0 || v >= capacity_)
+        {
+            return 0;
+        }
+        int count = 0;
+        Node<int>* temp = adj_[v];
+        while (temp != nullptr)
+        {
+            count++;
+            temp = temp->next;
+        }
+        return count;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
