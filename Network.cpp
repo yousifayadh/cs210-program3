@@ -311,7 +311,65 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     where k is how many friends they share with name.
 //     If there are none, print:
 //         (none)
-void Network::suggestFriends(const std::string& name) const {
+void Network::suggestFriends(const std::string& name) const
+{
+    int start = indexOf(name);
+
+    if (start == -1)
+    {
+        std::cout << "Error: " << name << " is not in the network." << std::endl;
+        return;
+    }
+
+    int n = graph_.numVertices();
+
+    int* mutual = new int[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        mutual[i] = 0;
+    }
+
+    Node<int>* theFriend = graph_.neighbors(start);
+
+    while (theFriend != nullptr)
+    {
+        int vertexOfFriend = *theFriend->data;
+
+        Node<int>* possibleFriend = graph_.neighbors(vertexOfFriend);
+
+        while (possibleFriend != nullptr)
+        {
+            int possibleFriendVertex = *possibleFriend->data;
+
+            if (possibleFriendVertex != start && !graph_.hasEdge(start, possibleFriendVertex))
+            {
+                mutual[possibleFriendVertex]++;
+            }
+
+            possibleFriend = possibleFriend->next;
+        }
+        theFriend = theFriend->next;
+    }
+
+    std::cout << "Friend suggestions for " << name << ":" << std::endl;
+
+    bool found = false;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (mutual[i] > 0)
+        {
+            std::cout<< people_[i]->getName() << " (" << mutual[i] << " mutual)" << std::endl;
+            found = true;
+        }
+    }
+    if (!found)
+    {
+        std::cout << "(none)" << std::endl;
+    }
+    delete[] mutual;
+
 }
 
 // ===================== GROUPS =====================
@@ -319,7 +377,23 @@ void Network::suggestFriends(const std::string& name) const {
 // TODO 12: depth-first search. Give v and everyone reachable from v the same groupNumber.
 //   - Must be recursive.
 //   - group[w] is 0 if w has not been given a group yet.
-void Network::markGroup(int v, int* group, int groupNumber) const {
+void Network::markGroup(int v, int* group, int groupNumber) const
+{
+    group[v] = groupNumber;
+
+    Node<int>* temp = graph_.neighbors(v);
+
+    while (temp != nullptr)
+    {
+        int neighbor = *temp->data;
+
+        if (group[neighbor] == 0)
+        {
+            markGroup(neighbor, group, groupNumber);
+        }
+
+        temp = temp->next;
+    }
 }
 
 // TODO 13: print every friend group.
@@ -330,7 +404,62 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //     then one line per group:
 //       Group <g> (<size>): <name>, <name>, ...
 //     with names in vertex order.
-void Network::friendGroups() const {
+void Network::friendGroups() const
+{
+    int n = graph_.numVertices();
+
+    int* group = new int[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        group[i] = 0;
+    }
+
+    int numGroups = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (group[i] == 0)
+        {
+            numGroups++;
+            markGroup(i, group, numGroups);
+        }
+    }
+    std::cout << "Friend groups: " << numGroups << std::endl;
+
+    for (int i = 1; i <= numGroups; i++)
+    {
+        int size = 0;
+
+        for (int j = 0; j < n; j++)
+        {
+            if (group[j] == i)
+            {
+                size++;
+            }
+        }
+
+        std::cout << "Group " << i << " (" << size << "): ";
+
+        bool first = true;
+
+        for (int j = 0; j < n; j++)
+        {
+            if (group[j] == i)
+            {
+                if (!first)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout <<people_[j]->getName();
+                first = false;
+            }
+        }
+        std::cout << std::endl;
+    }
+
+    delete[] group;
 }
 
 // ===================== STATS =====================
