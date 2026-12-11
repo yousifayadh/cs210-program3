@@ -1,1 +1,32 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Bruce Smart guy who shouldn't get angry
+PERSON Bucky This guy has been doing it for sooo long
+PERSON Carol Pilot turned superhero
+PERSON Frank Always has something to tell you
+PERSON Groot He is Groot
+PERSON Matt A really good lawyer
+PERSON Peter Random guy I forgot who he is
+PERSON Rhodey BOOM you looking for this
+PERSON Sam On your left
+PERSON Stephen Its Strange
+PERSON Steve Can do this all day
+PERSON Thor Fought a friend from work
+PERSON Tony He is Iron Man
+PERSON Wanda Can move things with her mind
+PERSON Yelena Only deals with big potato stuff
+
+FRIENDS Bruce Thor
+FRIENDS Carol Rhodey
+FRIENDS Carol Tony
+FRIENDS Frank Matt
+FRIENDS Groot Peter
+FRIENDS Matt Stephen
+FRIENDS Peter Matt
+FRIENDS Stephen Wanda
+FRIENDS Steve Bucky
+FRIENDS Steve Sam
+FRIENDS Steve Thor
+FRIENDS Tony Bruce
+FRIENDS Tony Rhodey
+FRIENDS Tony Steve
+FRIENDS Wanda Yelena
+
