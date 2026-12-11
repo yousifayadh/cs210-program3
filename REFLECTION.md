@@ -11,21 +11,25 @@ When a user types a name that is not in the network and index [name] is returned
    BFS.
 
 The program prints the path Kai -> Luz -> Milo -> Nia as opposed to the Kai -> Jade -> Milo -> Nia path due to the fact that we are using BFS (which visits the neighbors of a vertex by the order the edges appear in the adjacency list) and addEdge works by adding to the front of the chain so that the operation of adding it is O(1). Due to the sdsu_network.txt file, Jade is added first, then Luz is added in front of Jade, meaning Luz is the path that gets picked.
+
 3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
    where DFS would print a longer path.
 
 Degrees of separation uses BFS instead of DFS despite DFS possibly printing a longer path because BFS gives the shortest possible path. That means that a degree of separation of 4, when using BFS, is the shortest possible path between two people and isn't a possibly inefficient way of getting from one person to the other. A network where DFS would print a longer path is if a person A in a graph is friends with C and B, B is friends with D, D is friends with E, and C is friends with E. With that, running DFS on A would get you A-> B -> D -> E (assuming that the visit order is alphabetical) which is 3 degrees of separation. However, BFS would get you A-> C-> E which is 2 degrees of separation.
+
 4. Big O. With V people and E friendships, what is the Big O of one call to degreesOfSeparation?
    Your load looks up two names in index for every FRIENDS line. With P people and F friend-
    ships, what is the Big O of load on average? What would it be if every name landed in the
    same bucket?
 
 The big O of one call to degreesOfSeparation is O(V+E) because each vertex is looked at most once and each friendship (edge) is looked at most twice. That is O(V + E).  As for load, the big O would be O (P + FP) as every PERSON is checked at most once and the friendships would potentially be looked at by each person P. If every name landed in the same bucket, the people would be looked at 1 times except each operation could take O(P) in the worst case (giving P^2) and the friendships would potentially be looked at by each person (P) giving O(P^2 + FP).
+
 5. Double pointers. adj_ is a Node<int>**. In PA2, choices was a Scene<T>**. What is
    the same about them, and what is different? Why is adj_ sized to capacity and not to the
    number of friendships?
 
 The similarities between adj_ and choices_ is that they're both double pointers that have data structures that are a collection of pointers to different objects and both have dynamic memory allocation. The biggest differences are what the collections are (linkedlist vs array) and their use cases. adj_ is sized to capacity_ rather than the number of friendships because it is possible for a person to exist that doesn't have any friends, and they would still need to be counted in adj_.
+
 6. Your network. Describe your network in two or three sentences. Run all three questions
    on it. What did the program tell you that you did not expect?
 
